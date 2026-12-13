@@ -337,6 +337,8 @@ form input,form select,form textarea{border:1px solid rgba(255,255,255,.6);borde
 <div class="ph" id="c-sketch-img" style="width:100%;aspect-ratio:16/10;margin-bottom:18px"><span>Contoh Sketch Character Profile</span></div>
 <h3 id="c-sketch-title">Sketch Character Profile</h3>
 <ul class="clist" id="c-sketch-desc"></ul>
+<h4>Boleh request</h4><div class="ctags" id="s-allowed"></div>
+<h4>Tidak diterima</h4><div class="ctags no" id="s-denied"></div>
 <h4>Daftar harga</h4><div id="c-sketch-prices"></div>
 </div>
 <div class="cbox">
@@ -733,6 +735,8 @@ function renderSketch() {
 $('#c-notes').innerHTML = COMMISSION.notes.map(n => `<li>${n}</li>`).join('');
 $('#c-denied').innerHTML = COMMISSION.denied.map(n => `<span>${n}</span>`).join('');
 $('#c-allowed').innerHTML = COMMISSION.allowed.map(n => `<span>${n}</span>`).join('');
+$('#s-allowed').innerHTML = $('#c-allowed').innerHTML;
+$('#s-denied').innerHTML = $('#c-denied').innerHTML;
 $('#c-prices').innerHTML = COMMISSION.styles.map(s => `<div class="cprice"><b>${s.name}</b><span>${s.opts.map(([l, p]) => `${l} ${rp(p)}`).join(' · ')}</span></div>`).join('');
 renderComm();
 renderSketch();
