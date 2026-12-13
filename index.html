@@ -308,6 +308,12 @@ form input,form select,form textarea{border:1px solid rgba(255,255,255,.6);borde
 <h4>Tidak diterima</h4><div class="ctags no" id="c-denied"></div>
 <h4>Daftar harga</h4><div id="c-prices"></div>
 </div>
+<div class="cbox" id="c-sketch-card">
+<div class="ph" id="c-sketch-img" style="width:100%;aspect-ratio:16/10;margin-bottom:18px"><span>Contoh Sketch Character Profile</span></div>
+<h3 id="c-sketch-title">Sketch Character Profile</h3>
+<div id="c-sketch-price" style="font-weight:700;color:var(--acc);white-space:pre-line;margin-bottom:14px"></div>
+<ul class="clist" id="c-sketch-desc"></ul>
+</div>
 <div class="cbox">
 <h3>Hitung pesananmu</h3>
 <div class="clab">Style</div><div class="chips" id="c-styles" style="margin:0"></div>
@@ -564,6 +570,7 @@ const imgUrl = u => {
   return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : u;
 };
 const isComm = p => /commis/i.test(p.title);
+const isSketch = p => /sketch\s*character\s*profile/i.test(p.title);
 function fromCSV(text) {
   const [head, ...rows] = parseCSV(text);
   const k = head.map(h => h.trim().toLowerCase()), used = new Set();
@@ -582,9 +589,28 @@ function fromCSV(text) {
 }
 /* commission tampil di bagiannya sendiri; sisanya masuk ke Karya */
 function useData(list) {
-  const c = list.find(isComm), rest = list.filter(p => !isComm(p));
-  if (rest.length) PRODUCTS = rest;
-  if (c && c.img) { const box = $('#c-img'); box.innerHTML = media({ img: c.img, title: 'Contoh commission' }); box.hidden = false; }
+  const c = list.find(isComm);
+  const sketch = list.find(isSketch);
+  const rest = list.filter(p => !isComm(p) && !isSketch(p));
+  PRODUCTS = rest;
+
+  if (c && c.img) {
+    const box = $('#c-img');
+    box.innerHTML = media({ img: c.img, title: 'Contoh commission' });
+    box.hidden = false;
+  }
+
+  if (sketch) {
+    $('#c-sketch-title').textContent = sketch.title;
+    $('#c-sketch-price').textContent = sketch.priceRaw || sketch.priceLabel || 'Tanya harga';
+    $('#c-sketch-desc').innerHTML = (sketch.desc || 'Informasi pemesanan dapat ditanyakan melalui kontak yang tersedia.')
+      .split(/\n+/).map(line => line.trim()).filter(Boolean)
+      .map(line => `<li>${line.replace(/^[-•]\s*/, '')}</li>`).join('');
+    if (sketch.img) {
+      const box = $('#c-sketch-img');
+      box.innerHTML = media({ img: sketch.img, title: sketch.title });
+    }
+  }
 }
 async function loadSheet() {
   const url = CONFIG.sheetCsv || (CONFIG.sheetId && `https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv`);
