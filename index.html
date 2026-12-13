@@ -432,6 +432,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rp = n => 'Rp ' + n.toLocaleString('id-ID');
 const plabel = p => p.priceLabel || rp(p.price);
+const orderMsg = (f = {}) => 'Halo Kikers! 👀\nSilahkan isi format di bawah ini untuk pemesanan! \n\n' +
+  `Nama: ${f.nama || ''}\nJumlah karakter: ${f.karakter || ''}\nPaket (khusus commis & SCP): ${f.paket || ''}\nJumlah pesanan: ${f.jumlah || ''}\nTotal harga: ${f.total || ''}` + (f.extra ? '\n\n' + f.extra : '');
 const wa = t => `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(t)}`;
 const byId = id => PRODUCTS.find(p => String(p.id) === String(id)) || COMM_ITEMS.find(p => p.id === String(id)) || dynItem(String(id));
 function dynItem(id) {
@@ -483,7 +485,7 @@ function showProduct(id) {
   $('#pm-meta').textContent = `${p.media} · Ukuran ${p.size}`;
   $('#pm-add').hidden = p.fixed === false; $('#pm-add').dataset.add = p.id; $('#pm-add').disabled = !!p.sold; $('#pm-add').textContent = p.sold ? 'Habis' : 'Masukkan ke keranjang';
   $('#pm-ig').dataset.pig = p.id;
-  $('#pm-wa').href = wa(`Halo, aku tertarik dengan karya "${p.title}" (${plabel(p)}).`);
+  $('#pm-wa').href = wa(orderMsg({ extra: `Karya: ${p.title} (${plabel(p)})` }));
   openLayer($('#L-product'));
 }
 function toast(msg) {
@@ -496,7 +498,15 @@ function cartText() {
   const ids = Object.keys(cart).filter(id => byId(id) && cart[id] > 0);
   if (!ids.length) return '';
   const total = ids.reduce((a, id) => a + byId(id).price * cart[id], 0);
-  return 'Halo, aku mau pesan:\n' + ids.map(id => `- ${byId(id).title} x${cart[id]} (${rp(byId(id).price * cart[id])})`).join('\n') + `\nTotal: ${rp(total)}` + (ids.some(id => /^[ks]-\d/.test(id)) ? '\nUntuk commission, aku akan kirim referensi pose dan karakter.' : '');
+  const isCom = id => /^[ks]-\d/.test(id), com = ids.filter(isCom), art = ids.filter(id => !isCom(id));
+  const sketchChars = ids.filter(id => /^s-/.test(id)).reduce((n, id) => n + (1 + +/-c(\d+)$/.exec(id)[1]) * cart[id], 0);
+  return orderMsg({
+    karakter: sketchChars || '',
+    paket: com.map(id => `${byId(id).title} x${cart[id]}`).join('; '),
+    jumlah: ids.reduce((n, id) => n + cart[id], 0),
+    total: rp(total),
+    extra: art.length ? 'Karya: ' + art.map(id => `${byId(id).title} x${cart[id]}`).join('; ') : ''
+  });
 }
 const copyText = text => {
   const legacy = () => { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok; };
@@ -545,7 +555,7 @@ document.addEventListener('click', e => {
   else if (t.dataset.cqty) { comm.n = Math.min(20, Math.max(0, comm.n + +t.dataset.cqty)); renderComm(); }
   else if (t.dataset.cadd) { const b = commBg(); change(`k-${comm.s}-${comm.o}` + (b ? `-b${b}` : ''), comm.n); toast('Commission masuk keranjang'); }
   else if (t.dataset.cig) igOrder(t.dataset.cig === 'cart' ? cartText() : t.dataset.cig === 'sketch' ? skText() : commText());
-  else if (t.dataset.pig) { const p = byId(t.dataset.pig); igOrder(`Halo, aku tertarik dengan karya "${p.title}" (${plabel(p)}).`); }
+  else if (t.dataset.pig) { const p = byId(t.dataset.pig); igOrder(orderMsg({ extra: `Karya: ${p.title} (${plabel(p)})` })); }
   else if (t.dataset.cbg) { comm.b = Math.min(10, Math.max(0, comm.b + +t.dataset.cbg)); renderComm(); }
   else if (t.dataset.spkg) { sk.p = +t.dataset.spkg; renderSketch(); }
   else if (t.dataset.sc) { sk.c = Math.min(10, Math.max(0, sk.c + +t.dataset.sc)); renderSketch(); }
@@ -560,7 +570,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLayers(
 $('#custom-form').addEventListener('submit', e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  const msg = `Halo, aku mau pesan karya custom.\nNama: ${d.nama}\nJenis: ${d.jenis}\nUkuran: ${d.ukuran || '-'}\nBudget: ${d.budget || '-'}\nIde: ${d.ide}`;
+  const msg = orderMsg({ nama: d.nama, extra: `Pesanan custom:\nJenis: ${d.jenis}\nUkuran: ${d.ukuran || '-'}\nBudget: ${d.budget || '-'}\nIde: ${d.ide}` });
   if (e.submitter && e.submitter.value === 'ig') igOrder(msg); else { window.open(wa(msg), '_blank', 'noopener'); toast('Membuka WhatsApp...'); }
   e.target.reset(); closeLayers();
 });
@@ -586,7 +596,7 @@ welcome.addEventListener('keydown', e => { if (e.key === 'Escape') enterShop(); 
 
 /* kontak di footer */
 $('#ct-ig').href = 'https://instagram.com/' + CONFIG.ig;
-$('#ct-wa').href = wa('Halo, aku mau tanya soal karya kamu.');
+$('#ct-wa').href = wa(orderMsg());
 $('#ct-mail').href = 'mailto:' + CONFIG.email;
 
 /* ambil daftar karya dari Google Sheets */
@@ -699,8 +709,8 @@ $('#grid').innerHTML = '<p>Memuat karya...</p>';
 const commBg = () => COMMISSION.styles[comm.s].name === 'Background' ? 0 : comm.b;
 const commUnit = () => COMMISSION.styles[comm.s].opts[comm.o][1] + commBg() * COMMISSION.addBg;
 const commText = () => {
-  const s = COMMISSION.styles[comm.s], l = s.opts[comm.o][0], b = commBg();
-  return `Halo, aku mau pesan Commission Digital Art:\n- Style: ${s.name}\n- Ukuran: ${l}\n` + (b ? `- Tambahan background: ${b}\n` : '') + `- Jumlah pesanan: ${comm.n}\n- Total: ${rp(commUnit() * comm.n)}\nAku akan kirim referensi pose dan karakter.`;
+  const st = COMMISSION.styles[comm.s], l = st.opts[comm.o][0], b = commBg();
+  return orderMsg({ paket: `Commission Digital - ${st.name} (${l})` + (b ? ` + ${b} tambahan background` : ''), jumlah: comm.n, total: rp(commUnit() * comm.n) });
 };
 function setWa(el, none, text) { el.setAttribute('aria-disabled', none); if (none) el.removeAttribute('href'); else el.href = wa(text); }
 function renderComm() {
@@ -718,7 +728,7 @@ function renderComm() {
 /* sketch */
 function skUnit() { return SKETCH.packs[sk.p][1] + sk.c * SKETCH.extra; }
 function skText() {
-  return `Halo, aku mau pesan Sketch Character Profile:\n- Paket: ${SKETCH.packs[sk.p][0]}\n` + (sk.c ? `- ${SKETCH.extraLabel}: ${sk.c}\n` : '') + `- Jumlah pesanan: ${sk.n}\n- Total: ${rp(skUnit() * sk.n)}\nAku akan kirim karakter, pose, dan informasi lainnya.`;
+  return orderMsg({ karakter: 1 + sk.c, paket: `SCP - ${SKETCH.packs[sk.p][0]}` + (sk.c ? ` + ${sk.c} karakter tambahan (bust up)` : ''), jumlah: sk.n, total: rp(skUnit() * sk.n) });
 }
 function renderSketch() {
   if (sk.p >= SKETCH.packs.length) sk.p = 0;
