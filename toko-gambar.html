@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seakhire — My Art, My Style.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14131A;--paper:#F4F1EA;--red:#D8281F;--blue:#2447E0;--mute:#5C5A6B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.h{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1;margin:0}
+.btn,.btn-b,.btn-w{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px 26px;font:700 16px 'DM Sans',sans-serif;min-height:52px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn{background:var(--red);color:#fff}.btn-b{background:var(--blue);color:#fff}.btn-w{background:#fff;color:var(--ink)}
+.btn:active,.btn-b:active,.btn-w:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn-o{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:8px 16px;font:700 14px 'DM Sans',sans-serif;min-height:44px;min-width:44px;cursor:pointer}
+.btn-o:hover{background:var(--blue);color:#fff}.btn-o.dark{background:var(--ink);color:#fff}.btn-o.dark:hover{background:var(--red)}
+.chip{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:8px 20px;font:700 15px 'DM Sans',sans-serif;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true],.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:20px clamp(20px,5vw,64px);position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.logo{font-size:28px;text-decoration:none}
+nav{display:flex;gap:28px;align-items:center}
+nav a{font-weight:600;text-decoration:none}nav a:hover{color:var(--red)}
+section{padding:clamp(56px,8vw,96px) clamp(20px,5vw,64px)}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero>div{flex:1 1 420px;min-width:0}
+.eyebrow{margin:0 0 16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+.hero h1{font-size:clamp(56px,10vw,128px);line-height:.95;letter-spacing:-.03em}
+.art{position:relative;height:clamp(380px,46vw,600px)}
+.art .b{position:absolute;left:0;top:50px;width:78%;height:78%;background:var(--blue)}
+.art .c{position:absolute;right:0;bottom:0;width:42%;aspect-ratio:1;background:var(--red);border-radius:50%}
+.art .ph{position:absolute;left:14%;top:0;width:60%;aspect-ratio:4/5;transform:rotate(-3deg);box-shadow:12px 12px 0 var(--ink);transition:transform .3s}
+.art:hover .ph{transform:rotate(0) scale(1.03)}
+.ph{background:var(--t,#fff);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;overflow:hidden;padding:0;font-family:inherit}
+.ph>*{transition:transform .3s;max-width:100%}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.zoom>*{transform:scale(1.8)}
+.marq{background:var(--red);color:#fff;border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marq div{display:inline-block;padding:18px 0;font:800 22px 'Bricolage Grotesque',sans-serif;letter-spacing:.06em;animation:mq 25s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.about{display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start}
+.about .ph{flex:1 1 320px;max-width:460px;aspect-ratio:4/5;box-shadow:12px 12px 0 var(--red);background:#D5DCFA}
+.about>div{flex:1.4 1 400px;min-width:0}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.tab{border:2px solid var(--ink);background:#fff;padding:8px 20px;font:700 15px 'DM Sans',sans-serif;min-height:44px;cursor:pointer}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.facts div{border:2px solid var(--ink);background:#fff;padding:16px}
+.facts small{display:block;font-weight:700;color:var(--blue);font-size:13px}.facts div:nth-child(2) small,.facts div:nth-child(3) small{color:var(--red)}
+.list div{display:flex;gap:20px;padding:14px 0;border-top:2px solid var(--ink)}.list{border-bottom:2px solid var(--ink)}.list b{min-width:90px}
+.shop{background:#fff;border-block:2px solid var(--ink)}
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:32px}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px}
+.card{display:flex;flex-direction:column;gap:12px}
+.card .ph{width:100%;aspect-ratio:4/5;box-shadow:10px 10px 0 var(--blue);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:nth-child(even) .ph{box-shadow:10px 10px 0 var(--red)}
+.card .ph:hover{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--ink)}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}
+.card h3{font-size:26px;line-height:1.1}
+.meta{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.btns{display:flex;gap:12px}
+.pop{animation:pop .4s both}@keyframes pop{from{opacity:0;transform:translateY(16px)}}
+.how{background:var(--ink);color:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:56px}
+.steps div{border-top:3px solid #FF5A4F;padding-top:20px}.steps div:nth-child(even){border-color:#7B93FF}
+.steps .n{font:800 56px/1 'Bricolage Grotesque',sans-serif;color:#FF5A4F}.steps div:nth-child(even) .n{color:#7B93FF}
+.steps h3{margin:14px 0 8px;font-size:22px}.steps p{margin:0;color:#CFCBD8;line-height:1.6;font-size:15px}
+.cta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;margin-top:64px;padding:32px;border:2px solid var(--paper)}
+footer{padding:28px clamp(20px,5vw,64px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute)}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}footer a:hover{background:var(--blue);color:#fff}
+.btn-o:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+/* hero kaca */
+.gs{padding:clamp(20px,4vw,56px);background:radial-gradient(circle at 12% 18%,#7B93FF 0,transparent 45%),radial-gradient(circle at 88% 78%,#FF5A4F 0,transparent 45%),linear-gradient(135deg,#2447E0,#5B2BB0);background-size:cover;background-position:center;overflow:hidden}
+.glass{background:rgba(16,18,70,.42);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.4);border-radius:32px;box-shadow:0 24px 60px rgba(10,10,40,.35);color:#fff}
+.gframe{display:flex;gap:20px;padding:20px}
+.grail{display:flex;flex-direction:column;gap:10px;padding:10px;align-self:flex-start;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.grail a,.grail button{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:0;cursor:pointer}
+.grail a:hover,.grail button:hover{background:rgba(255,255,255,.28)}
+.gmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px}
+.gsearch{display:flex;align-items:center;gap:10px;padding:0 18px;min-height:48px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4)}
+.gsearch input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:400 15px 'DM Sans',sans-serif}
+.gsearch input::placeholder{color:rgba(255,255,255,.85)}
+.gsearch:focus-within{outline:3px solid #fff;outline-offset:2px}
+.gtop{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+.gside{padding:18px;border-radius:24px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);display:flex;flex-direction:column;gap:12px}
+.gh3{margin:0;font:700 17px 'DM Sans',sans-serif}
+.gcol{display:flex;flex-direction:column;gap:10px}
+.grow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;background:rgba(255,255,255,.12);border:0;color:#fff;text-align:left;cursor:pointer;font:inherit;width:100%}
+.grow:hover{background:rgba(255,255,255,.26)}
+.grow .th{width:56px;height:56px;border-radius:12px;flex:none;background:var(--t);overflow:hidden}.grow .th img{width:100%;height:100%;object-fit:cover;display:block}
+.grow small{opacity:.9}
+.gban{position:relative;min-height:420px;border-radius:24px;overflow:hidden;display:flex;align-items:flex-end;padding:32px;border:1px solid rgba(255,255,255,.3)}
+.gban::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#14185E 36%,rgba(20,24,94,.1) 78%)}
+.gfeat{position:absolute;right:0;top:0;bottom:0;width:62%;background:var(--t,#E6E9FB);border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#5C5A6B;font:inherit}
+.gfeat img{width:100%;height:100%;object-fit:cover;display:block}
+.gtext{position:relative;z-index:2;max-width:46%}
+.gbadge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-size:13px;font-weight:700}
+.gh1{font-size:clamp(44px,6.4vw,88px);line-height:.95;letter-spacing:-.03em;margin:16px 0}
+.gh1 span{color:#FF8A82}
+.gtext p{margin:0 0 24px;line-height:1.55;font-size:16px}
+.gbtns{display:flex;gap:12px;flex-wrap:wrap}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;background:#fff;color:#14185E;border:2px solid #fff;font:700 15px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
+.gbtn-o{background:transparent;color:#fff}
+.gbtn:hover{background:#FF8A82;border-color:#FF8A82;color:#14131A}
+.gnav{position:absolute;right:20px;bottom:20px;z-index:2;display:flex;align-items:center;gap:10px}
+.gcap2{display:flex;flex-direction:column;padding:8px 16px;border-radius:16px;background:rgba(16,18,70,.75);color:#fff;font-size:14px}
+.gar{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(16,18,70,.75);color:#fff;font:700 22px/1 'DM Sans',sans-serif;cursor:pointer}
+.gar:hover{background:#fff;color:#14185E}
+.gtitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.gpill{padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:#fff;font-weight:700;font-size:14px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.gpill:hover{background:#fff;color:#14185E}
+.gcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gcard{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.4);background:var(--t);padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#5C5A6B;font:inherit;transition:transform .15s}
+.gcard:hover{transform:translateY(-4px)}
+.gcard img{width:100%;height:100%;object-fit:cover;display:block}
+.gcap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;display:flex;flex-direction:column;text-align:left;color:#fff;background:linear-gradient(0deg,rgba(16,18,70,.9),transparent)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(16,18,70,.85)}}
+@media (max-width:900px){.gtop{grid-template-columns:1fr}.grail{display:none}.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}.gfeat{width:100%}.gban::before{background:linear-gradient(0deg,#14185E 35%,rgba(20,24,94,.4))}.gtext{max-width:100%}.gnav{right:12px;top:12px;bottom:auto}.gframe{padding:12px}}
+/* layar sambutan */
+.locked{overflow:hidden}
+.welcome{position:fixed;inset:0;z-index:100;background:var(--blue);color:#fff;display:flex;align-items:center;padding:clamp(24px,6vw,96px);overflow:hidden;transition:transform .7s cubic-bezier(.77,0,.18,1)}
+.welcome.out{transform:translateY(-100%)}
+.wshape{position:absolute;border:2px solid var(--ink)}
+.wshape.c1{right:-8vw;bottom:-10vw;width:min(46vw,520px);aspect-ratio:1;border-radius:50%;background:var(--red)}
+.wshape.c2{left:-40px;top:-40px;width:200px;height:200px;background:var(--paper);transform:rotate(12deg)}
+.wc{position:relative;z-index:1;max-width:900px}
+.wh{font-size:clamp(56px,12vw,160px);line-height:.92;letter-spacing:-.03em;margin:16px 0 28px}
+.wtag{display:inline-block;background:var(--red);border:2px solid var(--ink);padding:0 .15em;transform:rotate(-2deg)}
+.wc p{margin:0;font-size:clamp(16px,2vw,22px);font-weight:700;letter-spacing:.04em}
+.wc .wa3{margin-bottom:36px;font-weight:500}
+.wa1,.wa2,.wa3,.wa4{animation:wrise .7s both}
+.wa2{animation-delay:.12s}.wa3{animation-delay:.24s}.wa4{animation-delay:.36s}
+@keyframes wrise{from{opacity:0;transform:translateY(40px)}}
+/* pop-up */
+.layer{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.scrim{position:absolute;inset:0;background:rgba(20,19,26,.65);animation:fade .2s}
+.panel{position:relative;background:var(--paper);border:2px solid var(--ink);box-shadow:12px 12px 0 var(--red);width:900px;max-width:100%;max-height:100%;overflow:auto;padding:28px;animation:rise .25s}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.pm{display:flex;flex-wrap:wrap;gap:28px}.pm>*{flex:1 1 260px;min-width:0}
+.pm .ph{width:100%;aspect-ratio:4/5;cursor:zoom-in}
+.pm .info{display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.drawer{justify-content:flex-end;padding:0}
+.drawer .panel{width:400px;height:100%;box-shadow:none;border-width:0 0 0 2px;display:flex;flex-direction:column;gap:16px;background:#fff;animation:slide .25s}
+@keyframes slide{from{transform:translateX(100%)}}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:2px solid var(--ink)}
+.qty{display:flex;align-items:center;gap:8px}
+form label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+form input,form select,form textarea{width:100%;border:2px solid var(--ink);padding:12px;font:400 16px 'DM Sans',sans-serif;background:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-left:6px solid var(--red);z-index:80;transition:transform .3s;max-width:90vw}
+#toast.show{transform:translate(-50%,0)}
+@media (max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){#grid,.steps{grid-template-columns:1fr}nav a{display:none}.facts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* ===== semua bagian bergaya kaca ===== */
+:root{--mute:#E6E8FB;--g:rgba(16,18,70,.55);--gb:rgba(255,255,255,.4);--acc:#FFB0AA}
+body{background:#2447E0;color:#fff}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 18%,#7B93FF 0,transparent 45%),radial-gradient(circle at 88% 78%,#FF5A4F 0,transparent 45%),linear-gradient(135deg,#2447E0,#5B2BB0)}
+:focus-visible{outline-color:#fff}
+.gs{background:none}
+header{background:rgba(16,18,70,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--gb);color:#fff}
+.logo span{color:var(--acc)!important}
+section:not(.gs){margin:24px clamp(12px,4vw,56px);border-radius:32px;background:var(--g);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--gb);box-shadow:0 24px 60px rgba(10,10,40,.35);color:#fff}
+section:not(.gs) h2 span{color:var(--acc)!important}
+.eyebrow{color:var(--acc)!important}
+.marq{margin:0 clamp(12px,4vw,56px);border-radius:999px;background:rgba(255,255,255,.16);border:1px solid var(--gb);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+footer{margin:24px clamp(12px,4vw,56px) 32px;padding:20px 28px;border-radius:24px;background:var(--g);border:1px solid var(--gb);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+footer a{border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(255,255,255,.15);color:#fff;box-shadow:none}
+footer a:hover{background:#fff;color:#14185E}
+.btn,.btn-b,.btn-w{border:1px solid rgba(255,255,255,.7);border-radius:999px;box-shadow:none}
+.btn{background:#fff;color:#14185E}
+.btn-b{background:rgba(255,255,255,.2);color:#fff}
+.btn-w{background:transparent;color:#fff}
+.btn:hover,.btn-b:hover,.btn-w:hover{background:#FFB0AA;border-color:#FFB0AA;color:#14131A}
+.btn:active,.btn-b:active,.btn-w:active{transform:scale(.97);box-shadow:none}
+.btn-o{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px}
+.btn-o:hover{background:#fff;color:#14185E}
+.btn-o.dark{background:#fff;color:#14185E}
+.btn-o.dark:hover{background:#FFB0AA;color:#14131A}
+.chip,.tab{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px}
+.chip[aria-pressed=true],.tab[aria-selected=true]{background:#fff;color:#14185E}
+.ph{color:#5C5A6B}
+.about .ph{background:rgba(255,255,255,.16);border:1px solid var(--gb);border-radius:24px;box-shadow:none;color:#fff}
+.card .ph,.card:nth-child(even) .ph{border:1px solid var(--gb);border-radius:24px;box-shadow:0 14px 34px rgba(10,10,40,.35)}
+.card .ph:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(10,10,40,.5)}
+.pm .ph{border:1px solid var(--gb);border-radius:20px}
+.facts div{background:rgba(255,255,255,.14);border:1px solid var(--gb);border-radius:18px}
+.facts small,.facts div:nth-child(2) small,.facts div:nth-child(3) small{color:var(--acc)}
+.list div{border-top:1px solid var(--gb)}
+.list{border-bottom:1px solid var(--gb)}
+.cta{border:1px solid var(--gb);border-radius:24px;background:rgba(255,255,255,.1)}
+.panel{background:rgba(16,18,70,.85);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--gb);border-radius:28px;box-shadow:0 24px 60px rgba(10,10,40,.5);color:#fff}
+.drawer .panel{background:rgba(16,18,70,.92);border-width:0 0 0 1px;border-radius:0;box-shadow:none}
+#pm-price{color:var(--acc)!important}
+#pm-cat{color:#B7C4FF!important}
+.ci{border-top:1px solid var(--gb)}
+#L-cart .panel div[style*="border-top"]{border-color:var(--gb)!important}
+form input,form select,form textarea{border:1px solid rgba(255,255,255,.6);border-radius:14px;color:#14131A}
+#toast{background:rgba(16,18,70,.92);border:1px solid var(--gb);border-left:6px solid var(--acc);border-radius:14px}
+.welcome{background:radial-gradient(circle at 12% 18%,#7B93FF 0,transparent 45%),radial-gradient(circle at 88% 78%,#FF5A4F 0,transparent 45%),linear-gradient(135deg,#2447E0,#5B2BB0)}
+.wshape{border:1px solid rgba(255,255,255,.6)}
+.wshape.c1,.wshape.c2{background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.wtag{border:1px solid rgba(255,255,255,.7);border-radius:20px;background:rgba(255,90,79,.85)}
+.welcome .btn-w{background:#fff;color:#14185E}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){section:not(.gs),header,footer,.panel{background:rgba(16,18,70,.9)}}
+/* commission */
+.btn-w:disabled{opacity:.45;pointer-events:none}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.cbox{padding:24px;border-radius:24px;background:rgba(255,255,255,.12);border:1px solid var(--gb)}
+.cbox h3{margin:0 0 14px;font:700 20px 'DM Sans',sans-serif}
+.cbox h4{margin:22px 0 10px;font:700 13px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.clist{margin:0;padding-left:20px;line-height:1.8}
+.ctags{display:flex;gap:10px;flex-wrap:wrap}
+.ctags span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid var(--gb);font-size:14px;font-weight:600}
+.cprice{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--gb)}
+.cprice span{text-align:right;color:var(--mute)}
+.clab{margin:18px 0 8px;font-weight:700;font-size:14px}
+.ctotal{display:flex;justify-content:space-between;align-items:center;margin:22px 0 16px;padding-top:16px;border-top:1px solid var(--gb);font-size:20px;font-weight:700}
+.cbtns{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}}
+.ctags.no span{background:rgba(255,90,79,.25)}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.th2{width:56px;height:56px;padding:0;border:1px solid var(--gb);border-radius:12px;overflow:hidden;cursor:pointer;background:none}.th2 img{width:100%;height:100%;object-fit:cover;display:block}
+.cbox .ph{border:1px solid var(--gb);border-radius:18px}
+</style>
+</head>
+<body class="locked">
+<!-- LAYAR SAMBUTAN -->
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Selamat datang">
+<div class="wshape c1" aria-hidden="true"></div><div class="wshape c2" aria-hidden="true"></div>
+<div class="wc">
+<p class="wa1">Hello, Kikers! Selamat datang.</p>
+<h2 class="h wh wa2">Welcome<br>to my <span class="wtag">shop.</span></h2>
+<p class="wa3">Seakhire · Gambar Tangan Original</p>
+<button class="btn-w wa4" id="enter">Enter →</button>
+</div>
+</div>
+<header>
+<a class="logo h" href="#top">Seakhire<span style="color:var(--red)">.</span></a>
+<nav><a href="#kenalan">Introductions</a><a href="#karya">Artwork</a><a href="#komisi">Commission</a><a href="#cara">Cara Pesan</a><button class="btn-b" id="open-cart" style="padding:8px 20px;min-height:46px;box-shadow:4px 4px 0 var(--ink)">Keranjang (<span id="count">0</span>)</button></nav>
+</header>
+
+<main id="top">
+<section class="gs" id="gs">
+<div class="gframe glass">
+<nav class="grail" aria-label="Pintasan">
+<a href="#top" aria-label="Beranda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></a>
+<a href="#kenalan" aria-label="Kenalan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></a>
+<a href="#karya" aria-label="Karya"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></a>
+<button id="gh-cart" aria-label="Buka keranjang"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h3l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg></button>
+</nav>
+<div class="gmain">
+<form class="gsearch" id="gh-form" role="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gh-q" type="search" placeholder="Cari karya, lalu tekan Enter" aria-label="Cari karya" autocomplete="off"></form>
+<div class="gtop">
+<aside class="gside"><h2 class="gh3">New Artwork</h2><div id="gh-new" class="gcol"></div></aside>
+<div class="gban">
+<button class="gfeat" id="gh-feat" aria-label="Lihat karya unggulan"></button>
+<div class="gtext">
+<span class="gbadge">Handmade · Karya Original</span>
+<h1 class="h gh1">My<br>Art, <span>My Style.</span></h1>
+<p>Each piece is crafted individually, one by one. Choose the one you like, or order a custom-made piece just for you.</p>
+<div class="gbtns"><a class="gbtn" href="#karya">See Artwork</a><a class="gbtn gbtn-o" href="#komisi">Commission</a></div>
+</div>
+<div class="gnav"><div class="gcap2"><small>Unggulan</small><b id="gh-ft"></b><span id="gh-fp"></span></div><button class="gar" id="gh-prev" aria-label="Karya sebelumnya">‹</button><button class="gar" id="gh-next" aria-label="Karya berikutnya">›</button></div>
+</div>
+</div>
+<div><div class="gtitle"><h2 class="gh3">Pilihan untukmu</h2><a class="gpill" href="#karya">Lihat semua</a></div><div class="gcards" id="gh-more"></div></div>
+</div>
+</div>
+</section>
+
+<div class="marq" aria-hidden="true"><div>ORIGINAL ✦ HANDMADE ✦ CUSTOM ORDER ✦ ORIGINAL ✦ HANDMADE ✦ CUSTOM ORDER ✦ ORIGINAL ✦ HANDMADE ✦ CUSTOM ORDER ✦ ORIGINAL ✦ HANDMADE ✦ CUSTOM ORDER ✦ </div></div>
+
+<section id="kenalan" class="about rv">
+<div class="ph"><span>Foto seniman</span></div>
+<div>
+<p class="eyebrow" style="color:var(--red)">Meet the Artist</p>
+<h2 class="h" style="font-size:clamp(40px,6vw,64px)">I'm Athaillah Dwi Khairunnisa.</h2>
+<div class="tabs" role="tablist" aria-label="Profile">
+<button class="tab" role="tab" id="t-bio" aria-selected="true" aria-controls="p-bio">Biodata</button>
+</div>
+<div id="p-bio" role="tabpanel" aria-labelledby="t-bio">
+<p style="margin:0 0 28px;font-size:19px;line-height:1.65;color:var(--mute);max-width:560px">Saya punya minat menggambar sejak berumur 5 tahun. Sejak balita saya sudah mulai aktif menggambar hingga sekarang saya menyukai bidang seni yang lebih luas. Perjalanan saya memang tidak mudah, tetapi waktu yang menunjukkan hasil kerja keras selama bertahun-tahun.</p>
+<div class="facts"><div><small>ASAL</small>Bogor</div><div><small>MULAI MENGGAMBAR</small>2015</div><div><small>PENDIDIKAN</small>SMKN 1 Cibinong</div><div><small>JURUSAN</small>DKV</div></div>
+</div>
+</div>
+</section>
+
+<section id="karya" class="shop">
+<div class="shop-head"><h2 class="h" style="font-size:clamp(48px,7vw,72px)">Karya<span style="color:var(--blue)">.</span></h2><p style="margin:0;max-width:380px;color:var(--mute);font-size:17px;line-height:1.5">Klik foto untuk lihat detail, lalu masukkan ke keranjang.</p></div>
+<div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+<div id="grid"></div>
+</section>
+
+<section id="komisi" class="comm">
+<div class="shop-head"><h2 class="h" style="font-size:clamp(48px,7vw,72px)">Commission<span>.</span></h2><p style="margin:0;max-width:380px;color:var(--mute);font-size:17px;line-height:1.5">Digital art, ukuran bebas. Pilih style dan ukuran, lihat totalnya, lalu pesan lewat WhatsApp atau Instagram.</p></div>
+<div class="cgrid">
+<div class="cbox">
+<div class="ph" id="c-img" hidden style="width:100%;aspect-ratio:16/10;margin-bottom:18px"></div>
+<h3>Commission Digital Art</h3>
+<ul class="clist" id="c-notes"></ul>
+<h4>Boleh request</h4><div class="ctags" id="c-allowed"></div>
+<h4>Tidak diterima</h4><div class="ctags no" id="c-denied"></div>
+<h4>Daftar harga</h4><div id="c-prices"></div>
+</div>
+<div class="cbox">
+<h3>Hitung pesananmu</h3>
+<div class="clab">Style</div><div class="chips" id="c-styles" style="margin:0"></div>
+<div class="clab">Ukuran</div><div class="chips" id="c-opts" style="margin:0"></div>
+<div class="clab">Jumlah</div><div class="qty"><button class="btn-o" data-cqty="-1" aria-label="Kurangi jumlah">−</button><b id="c-n" style="min-width:32px;text-align:center;font-size:20px">1</b><button class="btn-o" data-cqty="1" aria-label="Tambah jumlah">+</button></div>
+<div class="ctotal"><span>Total</span><span id="c-total"></span></div>
+<div class="cbtns"><button class="btn" data-cadd="1">Tambah ke keranjang</button><a class="btn-w" id="c-wa" target="_blank" rel="noopener">Pesan via WhatsApp</a><button class="btn-w" data-cig="comm">Pesan via Instagram</button></div>
+</div>
+</div>
+</section>
+
+<section id="cara" class="how">
+<h2 class="h" style="font-size:clamp(48px,7vw,72px)">How to Purchase?<span style="color:#FF5A4F">.</span></h2>
+<div class="steps">
+<div><div class="n">01</div><h3>Pilih karya</h3><p>Pilih dari galeri, atau ceritakan idemu untuk karya custom.</p></div>
+<div><div class="n">02</div><h3>Chat &amp; konfirmasi</h3><p>Pesananmu terkirim lewat WhatsApp atau DM Instagram.</p></div>
+<div><div class="n">03</div><h3>Bayar</h3><p>Transfer atau e-wallet: DP/LUNAS. Pesanan diproses setelah pembayaran masuk.</p></div>
+<div><div class="n">04</div><h3>Pengerjaan &amp; kirim</h3><p>Commission dikerjakan 7–8 hari (tergantung kesibukan).</p></div>
+</div>
+<div class="cta"><div><h3 class="h" style="font-size:32px">Mau gambar khusus buatmu?</h3><p style="margin:10px 0 0;color:#CFCBD8">Revisi maksimal 5 kali. Pembayaran yang sudah masuk [KEBIJAKAN BATAL/REFUND].</p></div><button class="btn" data-open="custom">Ajukan pesanan custom</button></div>
+</section>
+</main>
+
+<footer><span>© 2026 Seakhire. Semua karya dilindungi hak cipta.</span><span style="display:flex;gap:12px;flex-wrap:wrap"><a id="ct-ig" target="_blank" rel="noopener">Instagram</a><a id="ct-wa" target="_blank" rel="noopener">WhatsApp</a><a id="ct-mail">Email</a></span></footer>
+
+<!-- POP-UP: detail karya -->
+<div class="layer" id="L-product" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
+<div class="scrim" data-close></div>
+<div class="panel"><div class="pm">
+<div><button class="ph" id="pm-zoom" aria-label="Perbesar atau perkecil gambar"></button><div id="pm-thumbs" class="thumbs"></div></div>
+<div class="info">
+<div class="top"><span class="meta" id="pm-cat" style="color:var(--blue)"></span><button class="btn-o" data-close>Tutup ✕</button></div>
+<h3 class="h" id="pm-title" style="font-size:44px;line-height:1.05"></h3>
+<div id="pm-price" style="font-size:26px;font-weight:700;color:var(--red)"></div>
+<div id="pm-prices" style="white-space:pre-line;font-size:14px;line-height:1.7;color:var(--mute)"></div>
+<p id="pm-desc" style="margin:0;line-height:1.65;color:var(--mute);white-space:pre-line"></p>
+<div id="pm-meta" style="font-size:14px;font-weight:600"></div>
+<div style="margin-top:auto;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="pm-add">Masukkan ke keranjang</button><a class="btn-w" id="pm-wa" target="_blank" rel="noopener">Tanya via WhatsApp</a><button class="btn-w" id="pm-ig">Tanya via Instagram</button></div>
+</div></div></div></div>
+
+<!-- POP-UP: pesan custom -->
+<div class="layer" id="L-custom" hidden role="dialog" aria-modal="true" aria-labelledby="cu-title">
+<div class="scrim" data-close></div>
+<div class="panel" style="width:560px">
+<div class="top"><h3 class="h" id="cu-title" style="font-size:36px">Pesan custom</h3><button class="btn-o" data-close>Tutup ✕</button></div>
+<form id="custom-form">
+<label for="f-nama">Nama</label><input id="f-nama" name="nama" required autocomplete="name">
+<label for="f-jenis">Jenis karya</label><select id="f-jenis" name="jenis"><option>Simple style – Normal person</option><option>Simple style – Chibi</option><option>Complex style – Normal person</option><option>Background</option><option>Lainnya</option></select>
+<label for="f-ukuran">Ukuran (opsional)</label><input id="f-ukuran" name="ukuran" placeholder="contoh: A3">
+<label for="f-ide">Ceritakan idemu</label><textarea id="f-ide" name="ide" rows="4" required></textarea>
+<label for="f-budget">Budget (opsional)</label><input id="f-budget" name="budget" placeholder="contoh: Rp 300.000">
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" type="submit" value="wa" style="flex:1">Kirim lewat WhatsApp</button><button class="btn-w" type="submit" value="ig" style="flex:1">Kirim lewat Instagram</button></div>
+</form></div></div>
+
+<!-- POP-UP: keranjang -->
+<div class="layer drawer" id="L-cart" hidden role="dialog" aria-modal="true" aria-labelledby="ca-title">
+<div class="scrim" data-close></div>
+<div class="panel">
+<div class="top"><h3 class="h" id="ca-title" style="font-size:30px">Keranjang</h3><button class="btn-o" data-close>Tutup ✕</button></div>
+<p id="cart-empty" style="margin:0;color:var(--mute)">Belum ada karya. Pilih dulu di galeri.</p>
+<div id="cart-list"></div>
+<div style="margin-top:auto;border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;font-size:20px;font-weight:700"><span>Total</span><span id="cart-total">Rp 0</span></div><a class="btn" id="checkout" target="_blank" rel="noopener">Pesan via WhatsApp</a><button class="btn-w" id="checkout-ig" data-cig="cart" disabled>Pesan via Instagram</button></div>
+</div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ====== EDIT BAGIAN INI ====== */
+const CONFIG = { wa: '6281286436358', ig: 'seakhire.tha', email: 'cyieltoo@gmail.com', sheetCsv: '', sheetId: '1bjleF8iGusYzjIoRDW91eTJ6qczUjcXqoyw-vAkA2Rg', heroBg: '' }; // wa: format 62..., tanpa + atau spasi | ig: username tanpa @ | email: alamat email | sheetCsv: link CSV hasil Publish to web (opsional, kalau diisi dipakai lebih dulu) | sheetId: ID Google Sheets (sheet harus bisa dilihat siapa saja yang punya link) | heroBg: link foto latar halaman utama (boleh kosong)
+const COMMISSION = {   // tambah / ubah kategori di sini; daftar harga & kalkulator ikut berubah
+  styles: [
+    { name: 'Simple style – Normal person',  opts: [['Full body', 60000], ['Half body', 35000], ['Bust up', 20000]] },
+    { name: 'Simple style – Chibi',          opts: [['Full body', 30000], ['Half body', 25000]] },
+    { name: 'Complex style – Normal person', opts: [['Full body', 120000], ['Half body', 70000], ['Bust up', 40000]] },
+    { name: 'Background',                    opts: [['Per background', 15000]] }
+  ],
+  notes: ['Media: digital · ukuran bebas', 'Hasil berupa file (PNG/JPG/PDF)', 'Harga sesuai jumlah karakter', 'Maksimal revisi 5 kali', 'Pengerjaan 7–8 hari (tergantung kesibukan)', 'Kirim referensi pose dan karakter'],
+  allowed: ['Anak-anak', 'Remaja', 'Dewasa', 'Gore', 'Pasangan (couple)', 'Background simple / complex'],
+  denied: ['NSFW', 'LGBT+', 'Hard / dynamic pose', 'Pakaian besi / baja', 'Old people', 'Furry']
+};
+const COMM_ITEMS = COMMISSION.styles.flatMap((s, si) => s.opts.map(([l, price], oi) => ({ id: `k-${si}-${oi}`, title: `Commission: ${s.name} (${l})`, price })));
+let PRODUCTS = [];  // diisi dari Google Sheets (atau FALLBACK_CSV di bawah)
+/* ============================= */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+const plabel = p => p.priceLabel || rp(p.price);
+const wa = t => `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(t)}`;
+const byId = id => PRODUCTS.find(p => String(p.id) === String(id)) || COMM_ITEMS.find(p => p.id === String(id));
+let pmImgs = [], filter = 'Semua', query = '', feat = 0, comm = { s: 0, o: 0, n: 1 }, cart = {}, lastFocus = null, toastTimer;
+try { cart = JSON.parse(localStorage.getItem('cart') || '{}'); } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem('cart', JSON.stringify(cart)); } catch (e) {} };
+const media = p => p.img ? `<img src="${p.img}" alt="${p.title}" onerror="this.outerHTML='<span>Foto karya</span>'">` : '<span>Foto karya</span>';
+
+/* galeri + filter */
+function renderChips() {
+  const cats = ['Semua', ...new Set(PRODUCTS.map(p => p.cat))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === filter}" data-filter="${c}">${c}</button>`).join('');
+}
+function renderGrid() {
+  $('#grid').innerHTML = PRODUCTS.filter(p => (filter === 'Semua' || p.cat === filter) && (!query || p.title.toLowerCase().includes(query))).map(p => `
+    <article class="card pop">
+      <button class="ph" style="--t:${p.tint}" data-detail="${p.id}" aria-label="Lihat detail ${p.title}">${media(p)}</button>
+      <div class="row"><h3 class="h">${p.title}</h3><b>${plabel(p)}</b></div>
+      <div class="meta">${p.cat} · ${p.media}</div>
+      <div class="btns"><button class="btn-o" data-detail="${p.id}">Detail</button>${p.sold ? '<button class="btn-o" disabled>Habis</button>' : p.fixed === false ? `<button class="btn-o dark" data-detail="${p.id}">Pilih &amp; pesan</button>` : `<button class="btn-o dark" data-add="${p.id}">+ Keranjang</button>`}</div>
+    </article>`).join('') || '<p>Tidak ada karya yang cocok.</p>';
+}
+
+/* pop-up */
+function openLayer(el) {
+  lastFocus = document.activeElement;
+  el.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const f = $('button,a,input', $('.panel', el)); if (f) f.focus();
+}
+function closeLayers() {
+  $$('.layer').forEach(l => l.hidden = true);
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+function showProduct(id) {
+  const p = byId(id);
+  const z = $('#pm-zoom');
+  z.style.setProperty('--t', p.tint); z.innerHTML = media(p); z.classList.remove('zoom');
+  pmImgs = p.imgs || [];
+  $('#pm-thumbs').innerHTML = pmImgs.length > 1 ? pmImgs.map((u, i) => `<button class="th2" data-thumb="${i}" aria-label="Foto ${i + 1}"><img src="${u}" alt="" onerror="this.remove()"></button>`).join('') : '';
+  $('#pm-cat').textContent = p.cat; $('#pm-title').textContent = p.title;
+  $('#pm-price').textContent = plabel(p); $('#pm-prices').textContent = p.priceRaw || ''; $('#pm-desc').textContent = p.desc || '';
+  $('#pm-meta').textContent = `${p.media} · Ukuran ${p.size}`;
+  $('#pm-add').hidden = p.fixed === false; $('#pm-add').dataset.add = p.id; $('#pm-add').disabled = !!p.sold; $('#pm-add').textContent = p.sold ? 'Habis' : 'Masukkan ke keranjang';
+  $('#pm-ig').dataset.pig = p.id;
+  $('#pm-wa').href = wa(`Halo, aku tertarik dengan karya "${p.title}" (${plabel(p)}).`);
+  openLayer($('#L-product'));
+}
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* teks pesanan + pesan lewat Instagram (pesan disalin, lalu DM dibuka) */
+function cartText() {
+  const ids = Object.keys(cart).filter(id => byId(id) && cart[id] > 0);
+  if (!ids.length) return '';
+  const total = ids.reduce((a, id) => a + byId(id).price * cart[id], 0);
+  return 'Halo, aku mau pesan:\n' + ids.map(id => `- ${byId(id).title} x${cart[id]} (${rp(byId(id).price * cart[id])})`).join('\n') + `\nTotal: ${rp(total)}` + (ids.some(id => String(id).startsWith('k-')) ? '\nUntuk commission, aku akan kirim referensi pose dan karakter.' : '');
+}
+const copyText = text => {
+  const legacy = () => { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok; };
+  return navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, legacy) : Promise.resolve(legacy());
+};
+function igOrder(text) {
+  copyText(text).then(ok => toast(ok ? 'Pesanan disalin. Tempel di DM Instagram ya!' : 'Salin pesananmu, lalu kirim lewat DM Instagram.'));
+  window.open('https://ig.me/m/' + CONFIG.ig, '_blank', 'noopener');
+}
+
+/* keranjang */
+function renderCart() {
+  const ids = Object.keys(cart).filter(id => byId(id) && cart[id] > 0);
+  const total = ids.reduce((a, id) => a + byId(id).price * cart[id], 0);
+  $('#count').textContent = ids.reduce((a, id) => a + cart[id], 0);
+  $('#cart-empty').hidden = ids.length > 0;
+  $('#cart-total').textContent = rp(total);
+  $('#cart-list').innerHTML = ids.map(id => { const p = byId(id); return `
+    <div class="ci"><div><b>${p.title}</b><div style="font-size:14px;color:var(--mute)">${rp(p.price)}</div></div>
+    <div class="qty"><button class="btn-o" data-dec="${id}" aria-label="Kurangi">−</button><span aria-label="Jumlah">${cart[id]}</span><button class="btn-o" data-inc="${id}" aria-label="Tambah">+</button><button class="btn-o" data-del="${id}" aria-label="Hapus ${p.title}">✕</button></div></div>`; }).join('');
+  const c = $('#checkout');
+  c.setAttribute('aria-disabled', ids.length === 0);
+  c.href = ids.length ? wa(cartText()) : '#';
+  $('#checkout-ig').disabled = ids.length === 0;
+}
+function change(id, d) { cart[id] = Math.max(0, (cart[id] || 0) + d); if (!cart[id]) delete cart[id]; save(); renderCart(); }
+
+/* satu pendengar klik untuk semua tombol */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-filter],[data-detail],[data-add],[data-inc],[data-dec],[data-del],[data-open],[data-close],#open-cart,#pm-zoom,.tab,[data-thumb],[data-cstyle],[data-copt],[data-cqty],[data-cadd],[data-cig],[data-pig]');
+  if (!t) return;
+  if (t.dataset.filter) { filter = t.dataset.filter; renderChips(); renderGrid(); }
+  else if (t.dataset.detail) showProduct(t.dataset.detail);
+  else if (t.dataset.add) { change(t.dataset.add, 1); toast(`${byId(t.dataset.add).title} masuk keranjang`); }
+  else if (t.dataset.inc) change(t.dataset.inc, 1);
+  else if (t.dataset.dec) change(t.dataset.dec, -1);
+  else if (t.dataset.del) change(t.dataset.del, -cart[t.dataset.del]);
+  else if (t.dataset.open === 'custom') openLayer($('#L-custom'));
+  else if (t.id === 'open-cart') openLayer($('#L-cart'));
+  else if (t.id === 'pm-zoom') t.classList.toggle('zoom');
+  else if (t.classList.contains('tab')) {
+    $$('.tab').forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); $('#' + b.getAttribute('aria-controls')).hidden = !on; });
+  }
+  else if (t.dataset.cstyle) { comm.s = +t.dataset.cstyle; comm.o = 0; renderComm(); }
+  else if (t.dataset.copt) { comm.o = +t.dataset.copt; renderComm(); }
+  else if (t.dataset.cqty) { comm.n = Math.min(20, Math.max(1, comm.n + +t.dataset.cqty)); renderComm(); }
+  else if (t.dataset.cadd) { change(`k-${comm.s}-${comm.o}`, comm.n); toast('Commission masuk keranjang'); }
+  else if (t.dataset.cig) igOrder(t.dataset.cig === 'cart' ? cartText() : commText());
+  else if (t.dataset.pig) { const p = byId(t.dataset.pig); igOrder(`Halo, aku tertarik dengan karya "${p.title}" (${plabel(p)}).`); }
+  else if (t.dataset.thumb) { const z = $('#pm-zoom'); z.innerHTML = media({ img: pmImgs[+t.dataset.thumb], title: '' }); z.classList.remove('zoom'); }
+  else if (t.hasAttribute('data-close')) closeLayers();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLayers(); });
+
+/* form pesan custom -> WhatsApp */
+$('#custom-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const msg = `Halo, aku mau pesan karya custom.\nNama: ${d.nama}\nJenis: ${d.jenis}\nUkuran: ${d.ukuran || '-'}\nBudget: ${d.budget || '-'}\nIde: ${d.ide}`;
+  if (e.submitter && e.submitter.value === 'ig') igOrder(msg); else { window.open(wa(msg), '_blank', 'noopener'); toast('Membuka WhatsApp...'); }
+  e.target.reset(); closeLayers();
+});
+
+/* muncul saat di-scroll */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 }) : null;
+$$('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+/* layar sambutan */
+const welcome = $('#welcome'), page = $$('header,main,footer');
+page.forEach(el => el.inert = true);
+$('#enter').focus();
+function enterShop() {
+  if (welcome.classList.contains('out')) return;
+  welcome.classList.add('out');
+  page.forEach(el => el.inert = false);
+  document.body.classList.remove('locked');
+  window.scrollTo(0, 0);
+  setTimeout(() => { welcome.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 750);
+}
+$('#enter').addEventListener('click', enterShop);
+welcome.addEventListener('keydown', e => { if (e.key === 'Escape') enterShop(); });
+
+/* kontak di footer */
+$('#ct-ig').href = 'https://instagram.com/' + CONFIG.ig;
+$('#ct-wa').href = wa('Halo, aku mau tanya soal karya kamu.');
+$('#ct-mail').href = 'mailto:' + CONFIG.email;
+
+/* ambil daftar karya dari Google Sheets */
+const TINTS = ['#F9D3CF', '#D5DCFA', '#F4F1EA'];
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'karya';
+function parseCSV(t) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+const imgUrl = u => {
+  u = (u || '').trim();
+  const m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || u.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
+  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : u;
+};
+const isComm = p => /commis/i.test(p.title);
+function fromCSV(text) {
+  const [head, ...rows] = parseCSV(text);
+  const k = head.map(h => h.trim().toLowerCase()), used = new Set();
+  return rows.filter(r => r.some(x => x.trim())).map((r, i) => {
+    const g = n => (r[k.indexOf(n)] || '').trim();
+    let id = slug(g('judul')), n = 2; const base = id;
+    while (used.has(id)) id = base + '-' + n++;
+    used.add(id);
+    const raw = g('harga'), nums = [...raw.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:k|rb)\b|\b(\d{4,})\b/gi)].map(m => m[2] ? +m[2] : parseFloat(m[1].replace(',', '.')) * 1000);
+    const fixed = nums.length === 1, price = nums.length ? Math.min(...nums) : 0;
+    const unit = (raw.match(/\d\s*(?:k|rb)?\s*(\/\s*[a-z]+)/i) || [])[1] || '';
+    const catRaw = g('kategori'), cat = /\n/.test(catRaw) ? ((g('media') || 'Lainnya') + ' art') : (catRaw || 'Lainnya');
+    const imgs = g('foto').split(/[\s,]+/).filter(u => /^https?:/.test(u)).map(imgUrl);
+    return { id, title: g('judul'), cat, media: g('media'), size: g('ukuran'), price, fixed, priceRaw: raw, priceLabel: !nums.length ? 'Tanya harga' : fixed ? rp(price) + unit.replace(/\s/g, '') : 'Lihat harga', tint: TINTS[i % 3], img: imgs[0] || '', imgs, desc: g('deskripsi'), sold: g('status').toLowerCase() === 'habis' };
+  }).filter(p => p.title);
+}
+/* commission tampil di bagiannya sendiri; sisanya masuk ke Karya */
+function useData(list) {
+  const c = list.find(isComm), rest = list.filter(p => !isComm(p));
+  if (rest.length) PRODUCTS = rest;
+  if (c && c.img) { const box = $('#c-img'); box.innerHTML = media({ img: c.img, title: 'Contoh commission' }); box.hidden = false; }
+}
+async function loadSheet() {
+  const url = CONFIG.sheetCsv || (CONFIG.sheetId && `https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv`);
+  if (!url) return;
+  try { const res = await fetch(url); if (!res.ok) throw new Error('gagal'); useData(fromCSV(await res.text())); }
+  catch (e) { /* kalau gagal, pakai salinan sheet di bawah */ }
+}
+const FALLBACK_CSV = `Judul,Kategori,Media,Ukuran,Harga,Deskripsi,Foto
+Commision Digital Art,Digital art,Digital,Bebas,,,https://drive.google.com/file/d/1ePeEfaIsKIEv7hPl1ClR3OtH9iE814pL/view?usp=drivesdk
+Sketch Character Profile,Tradisional art,Cetak,A4,"1. bust up+full body+simple background 80k
+2. bust up+full body+detailed background 85k
+3. tambah karakter (bust up) 10k","- max revisi 5 kali.
+- pengerjaan bisa 6-7 hari tergantung kesibukan.
+- kirim karakter, pose, dan informasi lainnya.
+- cartridge paper (100-250 gsm)",
+Art Card,Tradisional art,Cetak,10 × 7 cm,25k/card,"- gambar termasuk complex art.
+- bahan HVS tebal (60-100 gsm)
+- pengerjaan 3-4 hari tergantung kesibukan.
+- max 2 orang dalam 1 art card.",
+Sketch Photobooth Strip,Tradisional art,Cetak,15 × 7 cm,15k/strip,"- perframe foto max 4-5 orang.
+- Bahan HVS tebal (60-100 gsm)
+- Foto maximal sampai pinggang (half body)
+- no full body.
+- bisa request warna dan hiasan.
+- bisa custom text di bawah frame.
+- Pengerjaan 3-5 hari tergantung kesibukan dan jumlah strip.",https://drive.google.com/file/d/1Bz6wSGTXfgq4gDAr7VQ2tRBPLMgOBhxU/view?usp=drivesdk
+Custom Digital Photobooth strip,Digital Design,Digital,5 × 15 cm,12k/design,"- Karya dikirim berupa file (PNG/JPG/PDF)
+- Tidak boleh request design NSFW/LGBT
+- bisa custom jumlah frame dalam 1 strip (max 4)",https://drive.google.com/file/d/1Bz6wSGTXfgq4gDAr7VQ2tRBPLMgOBhxU/view?usp=drivesdk
+`;
+useData(fromCSV(FALLBACK_CSV));
+$('#grid').innerHTML = '<p>Memuat karya...</p>';
+/* commission */
+const commText = () => {
+  const s = COMMISSION.styles[comm.s], [l, price] = s.opts[comm.o];
+  return `Halo, aku mau pesan Commission Digital Art:\n- Style: ${s.name}\n- Ukuran: ${l}\n- Jumlah: ${comm.n}\n- Total: ${rp(price * comm.n)}\nAku akan kirim referensi pose dan karakter.`;
+};
+function renderComm() {
+  const s = COMMISSION.styles[comm.s];
+  $('#c-styles').innerHTML = COMMISSION.styles.map((x, i) => `<button class="chip" aria-pressed="${i === comm.s}" data-cstyle="${i}">${x.name}</button>`).join('');
+  $('#c-opts').innerHTML = s.opts.map(([l, p], i) => `<button class="chip" aria-pressed="${i === comm.o}" data-copt="${i}">${l} · ${rp(p)}</button>`).join('');
+  $('#c-n').textContent = comm.n;
+  $('#c-total').textContent = rp(s.opts[comm.o][1] * comm.n);
+  $('#c-wa').href = wa(commText());
+}
+$('#c-notes').innerHTML = COMMISSION.notes.map(n => `<li>${n}</li>`).join('');
+$('#c-denied').innerHTML = COMMISSION.denied.map(n => `<span>${n}</span>`).join('');
+$('#c-allowed').innerHTML = COMMISSION.allowed.map(n => `<span>${n}</span>`).join('');
+$('#c-prices').innerHTML = COMMISSION.styles.map(s => `<div class="cprice"><b>${s.name}</b><span>${s.opts.map(([l, p]) => `${l} ${rp(p)}`).join(' · ')}</span></div>`).join('');
+renderComm();
+
+/* hero kaca */
+function renderHero() {
+  const L = [...PRODUCTS.filter(p => p.img), ...PRODUCTS.filter(p => !p.img)];
+  if (!L.length) return;
+  const p = L[feat % L.length], f = $('#gh-feat');
+  f.style.setProperty('--t', p.tint); f.innerHTML = media(p); f.dataset.detail = p.id;
+  $('#gh-ft').textContent = p.title; $('#gh-fp').textContent = plabel(p);
+  $('#gh-new').innerHTML = L.slice(0, 3).map(q => `<button class="grow" data-detail="${q.id}"><span class="th" style="--t:${q.tint}">${q.img ? `<img src="${q.img}" alt="" onerror="this.remove()">` : ''}</span><span><b>${q.title}</b><br><small>${plabel(q)}</small></span></button>`).join('');
+  $('#gh-more').innerHTML = L.slice(0, 4).map(q => `<button class="gcard" data-detail="${q.id}" style="--t:${q.tint}" aria-label="Lihat ${q.title}">${media(q)}<span class="gcap"><b>${q.title}</b><small>${plabel(q)}</small></span></button>`).join('');
+}
+$('#gh-prev').addEventListener('click', () => { feat = (feat - 1 + PRODUCTS.length) % PRODUCTS.length; renderHero(); });
+$('#gh-next').addEventListener('click', () => { feat = (feat + 1) % PRODUCTS.length; renderHero(); });
+$('#gh-cart').addEventListener('click', () => openLayer($('#L-cart')));
+$('#gh-form').addEventListener('submit', e => { e.preventDefault(); $('#karya').scrollIntoView(); });
+$('#gh-q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+if (CONFIG.heroBg) $('#gs').style.backgroundImage = `linear-gradient(rgba(16,18,70,.25),rgba(16,18,70,.25)), url('${CONFIG.heroBg}')`;
+loadSheet().then(() => { renderChips(); renderGrid(); renderCart(); renderHero(); });
+</script>
+</body>
+</html>
